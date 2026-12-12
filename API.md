@@ -1,0 +1,15 @@
+# 工具协议服务端接口草案
+
+建议导入名为 `agent_mcpserver`。以下为讨论用伪签名，未承诺 K ABI。
+
+```text
+handle_request(input, options) -> Result
+mcpserver_diagnostic(error) -> Diagnostic
+```
+
+| 契约 | 含义 |
+| --- | --- |
+| 输入 | 模型请求和调用上下文，首个夹具使用「为工具协议服务端构造最小有效模型请求和调用上下文，调用 handle_request。对照组覆盖模拟流式输出和工具调用失败」 |
+| 成功 | 返回结果或操作事件，可按[验收用例](ACCEPTANCE.md)复核 |
+| 失败 | 保留错误分类和出错上下文。预算耗尽时停止后续请求 |
+| 生命周期 | 调用方持有输入。跨调用保存的数据须显式复制或转移所有权 |
