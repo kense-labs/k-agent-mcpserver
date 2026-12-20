@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `05abac24dc7f07d4b1f0949dab62904898d8fa99`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `de06332fd9c41f78a601434b517665de7529dc7f`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为MCP 服务端 JSON-RPC 方法分发状态机（initialize / tools/list / tools/call / ping），未初始化前禁止工具调用。
 - [独立判据及枚举](model.k) 生成 10 个观察值，期望为真的有 6 个，为假的有 4 个。
 - 输入边界为会话初始化状态与 5 种方法名组合共 20 组状态，验证标准 JSON-RPC 错误码返回。
