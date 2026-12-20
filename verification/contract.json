@@ -1,0 +1,8 @@
+{
+  "scope": "MCP 服务端 JSON-RPC 方法分发状态机（initialize / tools/list / tools/call / ping），未初始化前禁止工具调用。",
+  "domain": "会话初始化状态与 5 种方法名组合共 20 组状态，验证标准 JSON-RPC 错误码返回。",
+  "mutant": [
+    "    if !srv.initialized && method != \"initialize\" && method != \"ping\" {",
+    "    if !srv.initialized && method != \"initialize\" {"
+  ]
+}
