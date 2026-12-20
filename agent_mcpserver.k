@@ -1,7 +1,7 @@
 namespace agent_mcpserver;
 
 import std;
-import .internal.core;
+import .internal.agent_mcpserver_core;
 
 struct ServerState {
     initialized:   bool = false,
@@ -22,7 +22,7 @@ fn mcpserver_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn handle_request(srv: ServerState&, method: const u8[:]) -> RpcReply {
-    let mc = core::method_code(method);
+    let mc = agent_mcpserver_core::method_code(method);
     if mc == 0 {
         return RpcReply { ok: false, rc: 1, rpc_error: -32601, method_id: 0 };
     }

@@ -1,4 +1,4 @@
-namespace core;
+namespace agent_mcpserver_core;
 
 import std;
 
