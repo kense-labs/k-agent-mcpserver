@@ -2,7 +2,7 @@ namespace agent_mcpserver_core;
 
 import std;
 
-fn method_code(m: const u8[:]) -> i64 {
+inline fn method_code(m: const u8[:]) -> i64 {
     if m == "initialize" { return 1; }
     if m == "ping" { return 2; }
     if m == "tools/list" { return 3; }

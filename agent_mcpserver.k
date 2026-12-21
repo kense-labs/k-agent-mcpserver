@@ -15,13 +15,13 @@ struct RpcReply {
     method_id: i64  = 0,
 }
 
-fn mcpserver_diagnostic(rc: i64) -> const u8[:] {
+inline fn mcpserver_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "method not found (-32601)"; }
     return "server not initialized (-32002)";
 }
 
-fn handle_request(srv: ServerState&, method: const u8[:]) -> RpcReply {
+inline fn handle_request(srv: ServerState&, method: const u8[:]) -> RpcReply {
     let mc = agent_mcpserver_core::method_code(method);
     if mc == 0 {
         return RpcReply { ok: false, rc: 1, rpc_error: -32601, method_id: 0 };
